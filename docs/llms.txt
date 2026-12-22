@@ -1,0 +1,28 @@
+# Segmentacion
+
+> Documentación técnica del servicio de extracción de firmas y sellos en documentos PDF e imágenes, con API FastAPI, consola web, detección en vivo por WebSocket e integración ERP.
+
+## Cómo usar esta documentación
+- **Índice navegable:** Cada enlace apunta a una página `.md` autocontenida pensada para desarrolladores y agentes de código.
+- **Arquitectura:** El proyecto sigue arquitectura hexagonal (`domain` → `application` → `infrastructure` / `interfaces`), con `app/interfaces/container.py` como único punto de ensamblaje.
+- **Contratos activos:** Las rutas `/api/v1/*`, `/ws/detect`, los códigos `ErrorCode` (`message_code`), la política CSP de la consola web y los puertos en `app/application/ports.py` son contratos estables.
+- **Privacidad (PHI):** Nunca incluyas nombres de pacientes, médicos, cédulas, teléfonos ni direcciones en logs, código, pruebas o documentación.
+
+## Inicio rápido
+- [Visión general y arranque](overview.md): Requisitos, instalación local en Python 3.14, Docker y endpoints de salud (`/health`, `/ready`).
+- [Configuración y variables de entorno](configuration.md): Variables validadas en `Settings`, seguridad (`AUTH_ENABLED`, `ID_HASH_SECRET`), límites, umbrales y conexión SQL Server / SOAP.
+- **Documentación servida por la API:** `GET /llms.txt`, `GET /docs/llms.txt` y `GET /docs/{page}.md` son públicas incluso con autenticación activada. OpenAPI y Swagger están bajo `/api/v1/openapi.json` y `/api/v1/docs`, y sí quedan protegidos.
+
+## Arquitectura y Pipeline
+- [Arquitectura hexagonal y capas](architecture.md): Reglas de dependencia entre `domain`, `application`, `infrastructure` e `interfaces`, y manejo de errores con `ErrorCode`.
+- [Pipeline de visión y extracción](vision-pipeline.md): Flujo completo desde lectura/rasterizado (PDF, PNG, JPEG, TIFF) hasta normalización de orientación, limpieza de máscaras y validación PNG.
+- [Modelos ML](models.md): Clasificador documental (`doc_classifier_v1.pt`), detector/segmentador (`signature_v3_seg.pt`) y separador neuronal U-Net (`ink_separator_unet.pt`).
+
+## Referencia de API
+- [API de Documentos y Artefactos](api-documents.md): `POST /api/v1/documents/upload`, `POST /api/v1/documents/analyze`, `GET /api/v1/documents/drive/{file_id}`, `GET /api/v1/artifacts/...`, `document_mode`, `inline_base64` y estados.
+- [API de Integración ERP](api-erp.md): Consulta de adjuntos, facturas vía SOAP, endpoint consolidado `completa` y registro de firma en SQL Server (`PUT /api/v1/erp/dispensaciones/firma`).
+- [Detección en vivo (WebSocket) y Consola Web](api-live.md): Protocolo `WS /ws/detect`, validación de origen/tamaño, estabilización temporal (`LiveDetectionPolicy`) y consola web estática.
+
+## Operación y Calidad
+- [Pruebas, Lint y CI](testing-and-ci.md): Ejecución de `pytest`, cobertura mínima (`>= 85 %` en `domain` y `application`), pruebas DOM con Node.js (`REQUIRE_NODE=1`) y `ruff`.
+- [Benchmark](benchmark.md): Uso de `scripts/benchmark_golden_set.py` para evaluar distribución de estados, regresiones y latencias P50/P95.

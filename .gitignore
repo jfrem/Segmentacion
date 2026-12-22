@@ -1,0 +1,36 @@
+# Secretos y entornos
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+
+# Salidas con datos de pacientes
+predictions/
+assets/
+batch_analysis/
+
+# Datasets y artefactos de entrenamiento (los modelos .pt activos de models/ SI se versionan)
+datasets/
+dataset/
+data/
+runs/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Editor / SO
+.idea/
+.agent/
+.vscode/
+.DS_Store
+Thumbs.db

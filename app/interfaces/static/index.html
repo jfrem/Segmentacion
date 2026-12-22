@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Signature Pipeline · Consola ERP</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <meta name="theme-color" content="#f6f7fb" />
+    <link rel="stylesheet" href="/static/dev-ui.css?v=13" />
+  </head>
+  <body>
+    <a class="skip-link" href="#workspace">Saltar al espacio de trabajo</a>
+    <div class="app-layout">
+      <aside class="side-rail" aria-label="Navegación principal">
+        <a class="rail-brand" href="#workspace" title="Signature Pipeline" aria-label="Signature Pipeline">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 7V5a2 2 0 0 1 2-2h2M16 3h2a2 2 0 0 1 2 2v2M20 17v2a2 2 0 0 1-2 2h-2M8 21H6a2 2 0 0 1-2-2v-2" />
+            <path d="M8 12h8M8 15c1.5-2 2.5-2 4 0s2.5 2 4 0" />
+          </svg>
+        </a>
+        <nav class="rail-nav" aria-label="Secciones del espacio de trabajo">
+          <a class="rail-link" href="#workspace" title="Espacio de trabajo" aria-label="Espacio de trabajo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1.5" />
+              <rect x="14" y="3" width="7" height="7" rx="1.5" />
+              <rect x="3" y="14" width="7" height="7" rx="1.5" />
+              <rect x="14" y="14" width="7" height="7" rx="1.5" />
+            </svg>
+          </a>
+          <a class="rail-link is-active" href="#reviewArea" title="Área de revisión" aria-label="Área de revisión">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <path d="M14 2v6h6M8 13h8M8 17h5" />
+            </svg>
+          </a>
+          <a class="rail-link" href="#resultsPanel" title="Resultado del análisis" aria-label="Resultado del análisis">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z" />
+            </svg>
+          </a>
+          <a class="rail-link" href="#erpTablePanel" title="Detalle de dispensación" aria-label="Detalle de dispensación">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+            </svg>
+          </a>
+        </nav>
+      </aside>
+
+      <div class="app-main-wrap">
+        <header class="top-bar">
+          <div class="top-bar-left">
+            <span class="brand-wordmark">Signature Pipeline<span class="brand-dot" aria-hidden="true"></span></span>
+            <span class="top-divider" aria-hidden="true"></span>
+            <nav class="breadcrumb" aria-label="Ruta actual">
+              <span>Espacio de trabajo</span>
+              <span class="breadcrumb-sep" aria-hidden="true">&rsaquo;</span>
+              <strong>Análisis de documentos</strong>
+            </nav>
+          </div>
+        </header>
+
+        <div class="app-shell">
+          <main id="workspace" class="workspace" tabindex="-1" aria-label="Análisis de documentos">
+            <div class="workspace-heading">
+              <div>
+                <p class="eyebrow">ESPACIO DE TRABAJO <span aria-hidden="true">/</span> ERP</p>
+                <h1>Análisis de documentos<span class="title-dot">.</span></h1>
+                <p class="page-description">Consulta, revisa y extrae firmas en un solo lugar.</p>
+              </div>
+            </div>
+
+            <nav class="stepper-bar" aria-label="Progreso del flujo">
+              <ol class="stepper-list">
+                <li class="step-item step-query">
+                  <span class="step-badge" aria-hidden="true">1</span>
+                  <span class="step-label">Consulta de documentos</span>
+                </li>
+                <li class="step-connector" aria-hidden="true"></li>
+                <li class="step-item step-review">
+                  <span class="step-badge" aria-hidden="true">2</span>
+                  <span class="step-label">Revisión y análisis</span>
+                  <span class="step-pill">En curso</span>
+                </li>
+                <li class="step-connector" aria-hidden="true"></li>
+                <li class="step-item step-validate">
+                  <span class="step-badge" aria-hidden="true">3</span>
+                  <span class="step-label">Validación de firmas</span>
+                </li>
+              </ol>
+              <span class="stepper-trust">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  <path d="m9 12 2 2 4-4" />
+                </svg>
+                Revisión segura
+              </span>
+            </nav>
+
+            <section class="command-bar" aria-label="Controles principales">
+              <div class="command-grid">
+                <div class="control-block query-block">
+                  <p class="rail-kicker">ORIGEN DEL DOCUMENTO</p>
+                  <div class="control-block-head">
+                    <span class="section-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="7" />
+                        <path d="m20 20-3.5-3.5" />
+                      </svg>
+                    </span>
+                    <div class="control-head-text">
+                      <h2>Consulta ERP</h2>
+                      <p class="section-sub">Conecta con tus documentos</p>
+                    </div>
+                    <span class="mini-tag">ERP</span>
+                  </div>
+                  <p class="control-description">Recupera los documentos asociados a una dispensación.</p>
+                  <form id="adjuntoForm" class="inline-control-form">
+                    <label class="text-field" for="disDetNroInput">
+                      <span class="field-label">
+                        <span>Número de dispensación</span>
+                        <span class="field-code">DisDetNro</span>
+                      </span>
+                      <input
+                        type="text"
+                        id="disDetNroInput"
+                        name="DisDetNro"
+                        value="D92261000140"
+                        placeholder="Ej. D92261000140"
+                        autocomplete="off"
+                        aria-describedby="adjuntoStatus"
+                        required
+                      />
+                    </label>
+                    <button
+                      type="submit"
+                      id="btnConsultarAdjunto"
+                      class="button primary button-compact"
+                    >
+                      Consultar ERP
+                    </button>
+                  </form>
+                  <p id="adjuntoStatus" class="status-line" role="status" aria-live="polite">
+                    Ingresa el número para consultar sus documentos.
+                  </p>
+                  <div class="input-divider"><span>o utiliza un archivo local</span></div>
+                  <label class="file-upload-trigger" for="pdfInput">
+                    <input
+                      type="file"
+                      id="pdfInput"
+                      name="file"
+                      accept=".pdf,application/pdf"
+                      aria-labelledby="pdfUploadLabel"
+                      aria-describedby="pdfUploadHint"
+                    />
+                    <span class="upload-icon-pill" aria-hidden="true">
+                      <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 16V4m-4 4 4-4 4 4M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4" />
+                      </svg>
+                    </span>
+                    <span id="pdfUploadLabel">Subir PDF local</span>
+                    <span id="pdfUploadHint" class="upload-hint">Selecciona un PDF para analizar su firma</span>
+                  </label>
+                </div>
+
+                <div class="control-block camera-block">
+                  <div class="control-block-head">
+                    <span class="section-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                        <circle cx="12" cy="13" r="4" />
+                      </svg>
+                    </span>
+                    <div class="control-head-text">
+                      <h2>Cámara en vivo</h2>
+                      <p class="section-kicker">CAPTURA DIRECTA</p>
+                    </div>
+                  </div>
+                  <p class="control-description">Detecta documentos y firmas desde tu cámara.</p>
+                  <div class="live-control-row">
+                    <p id="statusText" class="status-line status-line-inline" role="status" aria-live="polite">
+                      Cámara inactiva
+                    </p>
+                    <button
+                      id="btnCamara"
+                      class="button secondary button-compact"
+                      type="button"
+                    >
+                      Activar cámara
+                    </button>
+                  </div>
+                  <label class="switch-row" for="toggleNotifs">
+                    <span>Notificaciones de detección</span>
+                    <input type="checkbox" id="toggleNotifs" checked />
+                    <span class="switch-track" aria-hidden="true"></span>
+                  </label>
+                </div>
+              </div>
+              <p class="rail-trust-note">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                </svg>
+                <span>Tus archivos locales permanecen en esta sesión.</span>
+              </p>
+            </section>
+
+            <div id="reviewArea" class="stage-grid">
+              <section class="empty-workspace" aria-labelledby="emptyTitle">
+                <div class="empty-workspace-body">
+                  <div class="document-illustration" aria-hidden="true">
+                    <svg viewBox="0 0 200 184" fill="none">
+                      <rect x="57" y="22" width="102" height="138" rx="10" class="illustration-back" transform="rotate(9 57 22)" />
+                      <path d="M53 16h68l28 28v110a9 9 0 0 1-9 9H53a9 9 0 0 1-9-9V25a9 9 0 0 1 9-9Z" class="illustration-paper" />
+                      <path d="M121 16v21a7 7 0 0 0 7 7h21M65 58h62M65 72h46M65 86h55" class="illustration-lines" />
+                      <path d="M62 130c7-3 23-33 18-34-6-1-16 43-8 41 7-1 21-30 22-26 1 5-10 26-3 25 5-1 13-18 16-17 3 0-6 14 0 12l13-6m-59 19 68-4" class="illustration-signature" />
+                      <path d="M28 51V27h14m114 0h16v24M28 132v25h14m114 0h16v-25" class="illustration-corners" />
+                    </svg>
+                  </div>
+                  <p class="eyebrow">TODO LISTO PARA EMPEZAR</p>
+                  <h2 id="emptyTitle">Comienza con un documento</h2>
+                  <p>
+                    Consulta una dispensación en el ERP o carga un PDF.<br class="desktop-break" />
+                    Aquí podrás revisar los documentos y los resultados del análisis.
+                  </p>
+                  <a class="start-link" href="#disDetNroInput">Comenzar una consulta <span aria-hidden="true">&rarr;</span></a>
+                </div>
+                <ol class="workflow-guide" aria-label="Cómo funciona">
+                  <li><span class="step-number">01</span><div><h3>Selecciona</h3><p>Consulta el ERP o sube un PDF.</p></div></li>
+                  <li><span class="step-number">02</span><div><h3>Revisa</h3><p>Visualiza los documentos.</p></div></li>
+                  <li><span class="step-number">03</span><div><h3>Analiza</h3><p>Procesa y extrae la firma.</p></div></li>
+                </ol>
+              </section>
+
+              <section
+                id="adjuntoResultsPanel"
+                class="tool-panel adjuntos-stage"
+                aria-label="Documentos recuperados del ERP"
+                hidden
+              >
+                <div class="results-header stage-toolbar">
+                  <div class="results-title-group">
+                    <div>
+                      <div class="results-title-line">
+                        <h2>Documentos ERP</h2>
+                        <div id="grupoSelector" class="adjunto-selector" hidden></div>
+                      </div>
+                      <p class="panel-subtitle">Compara el adjunto con el documento original.</p>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    id="btnProcessDispensa"
+                    class="button primary button-compact"
+                    hidden
+                  >
+                    Procesar Adjunto en Pipeline
+                  </button>
+                </div>
+
+                <div class="documents-grid">
+                  <article class="doc-card">
+                    <div class="doc-card-header">
+                      <div class="doc-card-title">
+                        <h3>Adjunto de dispensación</h3>
+                        <span id="adjuntoSourceBadge" class="source-badge" hidden></span>
+                      </div>
+                      <a
+                        id="adjuntoDownloadLink"
+                        class="button-link"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        hidden
+                      >
+                        Abrir
+                      </a>
+                    </div>
+                    <div id="adjuntoSelector" class="adjunto-selector" hidden></div>
+                    <div id="adjuntoViewer" class="doc-viewer"></div>
+                  </article>
+
+                  <article class="doc-card">
+                    <div class="doc-card-header">
+                      <div class="doc-card-title">
+                        <h3>Documento ERP (SOAP)</h3>
+                        <span id="soapSourceBadge" class="source-badge" hidden></span>
+                      </div>
+                      <a
+                        id="soapDownloadLink"
+                        class="button-link"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        hidden
+                      >
+                        Abrir PDF
+                      </a>
+                    </div>
+                    <div id="soapSelector" class="adjunto-selector" hidden></div>
+                    <div id="soapViewer" class="doc-viewer"></div>
+                  </article>
+                </div>
+              </section>
+
+              <section
+                class="tool-panel live-stage-panel"
+                aria-label="Visualización en vivo"
+              >
+                <div class="results-header stage-toolbar">
+                  <div class="results-title-group">
+                    <h2>Captura en vivo</h2>
+                    <span class="source-badge">Cámara</span>
+                  </div>
+                  <button
+                    type="button"
+                    id="btnCaptureCamera"
+                    class="button primary button-compact"
+                    hidden
+                  >
+                    Capturar y procesar
+                  </button>
+                </div>
+                <div class="video-frame" id="videoContainer" hidden>
+                  <video id="video" autoplay playsinline muted></video>
+                  <canvas id="overlay" aria-hidden="true"></canvas>
+                </div>
+              </section>
+            </div>
+
+            <section
+              id="resultsPanel"
+              class="tool-panel pipeline-stage"
+              aria-label="Resultado del Pipeline"
+              hidden
+            >
+              <div class="results-header">
+                <div class="results-title-group">
+                  <span class="section-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M4 7V5a2 2 0 0 1 2-2h2M16 3h2a2 2 0 0 1 2 2v2M20 17v2a2 2 0 0 1-2 2h-2M8 21H6a2 2 0 0 1-2-2v-2" />
+                      <path d="M8 12h8M8 15c1.5-2 2.5-2 4 0s2.5 2 4 0" />
+                    </svg>
+                  </span>
+                  <div>
+                    <div class="results-title-line">
+                      <h2>Resultado del análisis</h2>
+                      <span id="resultStatusBadge" class="status-pill" hidden></span>
+                    </div>
+                    <p class="panel-subtitle">Firma detectada y segmentada por el pipeline.</p>
+                  </div>
+                </div>
+                <span id="resultFilename" class="filename-pill"></span>
+              </div>
+              <div class="artifact-grid" id="resultImages"></div>
+            </section>
+
+            <section
+              id="erpTablePanel"
+              class="tool-panel erp-table-stage"
+              aria-label="Detalle de dispensación ERP"
+              hidden
+            >
+              <div class="results-header stage-toolbar">
+                <div class="results-title-group">
+                  <div>
+                    <div class="results-title-line">
+                      <h2>Detalle de dispensación</h2>
+                      <span id="erpTableSummary" class="source-badge" hidden></span>
+                    </div>
+                    <p class="panel-subtitle">Facturas y estado de firma registrados en el ERP.</p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  id="btnToggleErpJson"
+                  class="button-link"
+                >
+                  Ver JSON
+                </button>
+              </div>
+              <div class="erp-table-wrap" role="region" aria-label="Detalle ERP: tabla desplazable" tabindex="0">
+                <table class="erp-table" aria-label="Respuesta de dispensación ERP">
+                  <thead>
+                    <tr>
+                      <th scope="col">DisDetId</th>
+                      <th scope="col">DisId</th>
+                      <th scope="col">Adjunto</th>
+                      <th scope="col">DisDetFacFacSec</th>
+                      <th scope="col">FacNro</th>
+                      <th scope="col">Firma</th>
+                      <th scope="col">DisDetFirFecCre</th>
+                      <th scope="col">DisDetFirUsuCre</th>
+                      <th scope="col">DocumentoUrl</th>
+                      <th scope="col">Acciones</th>
+                    </tr>
+                  </thead>
+                  <tbody id="erpResponseTableBody"></tbody>
+                </table>
+              </div>
+              <pre id="erpJsonPreview" class="erp-json-preview" hidden></pre>
+            </section>
+          </main>
+
+          <footer class="app-footer">
+            <span>Signature Pipeline <span aria-hidden="true">&middot;</span> Consola ERP</span>
+            <span>Espacio de revisión documental</span>
+          </footer>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+    <canvas id="captureCanvas" hidden></canvas>
+    <script src="/static/dev-ui.js?v=10" defer></script>
+  </body>
+</html>
